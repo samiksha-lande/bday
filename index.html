@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background:black;
+overflow:hidden;
+}
+
+/* hidden main content */
+#main{
+display:none;
+}
+
+/* first screen */
+#welcome{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+/* button */
+button{
+padding:15px 25px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-size:18px;
+}
+
+/* card */
+.card{
+background:rgba(255,255,255,0.1);
+padding:25px;
+border-radius:20px;
+width:340px;
+margin:auto;
+margin-top:60px;
+backdrop-filter:blur(10px);
+}
+
+h1{
+color:#ff6b9d;
+}
+
+img{
+width:100%;
+border-radius:15px;
+margin-top:10px;
+}
+
+/* hearts */
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-900px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎁 First Screen -->
+<div id="welcome">
+<h2>🎁 Happy Birthday Atish 💖</h2>
+<button onclick="start()">Click Here 🎉</button>
+</div>
+
+<!-- ❤️ Main Content -->
+<div id="main">
+
+<audio id="music" loop>
+<source src="music.mp3">
+</audio>
+
+<div class="card">
+<h1>Happy Birthday Atish 🎂</h1>
+
+<img src="photo.jpg">
+
+<p id="message"></p>
+
+</div>
+</div>
+
+<script>
+
+/* start surprise */
+function start(){
+document.getElementById("welcome").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("music").play();
+type();
+}
+
+/* typing message */
+let text="You are my happiness, my smile, and my forever ❤️ I am so lucky to have you in my life. Happy Birthday my love 🎂<br><br>Forever yours ❤️";
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("message").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,60);
+}
+}
+
+/* hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*25+10)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},500);
+
+</script>
+
+</body>
+</html>
